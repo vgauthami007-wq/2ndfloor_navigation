@@ -1,0 +1,148 @@
+const SVG_NS = "http://www.w3.org/2000/svg";
+const BASE_VIEWBOX = { x: 80, y: 105, width: 670, height: 1010 };
+
+export function renderMap(svg, graph, route, currentLocationId, destinationId) {
+  const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
+  const routeEdges = route?.edges ?? [];
+  const routeMarkup = routeEdges
+    .map((edge, index) => {
+      const from = nodesById.get(route.nodeIds[index]).mapCoordinates;
+      const to = nodesById.get(route.nodeIds[index + 1]).mapCoordinates;
+      const path = `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+      return `<path class="route-underlay" d="${path}"/><path class="route-line" d="${path}"/>`;
+    })
+    .join("");
+
+  const routeNodeIds = (route?.nodeIds ?? []).filter((nodeId, index, nodeIds) => {
+    if (index === 0) {
+      return true;
+    }
+    const current = nodesById.get(nodeId).mapCoordinates;
+    const previous = nodesById.get(nodeIds[index - 1]).mapCoordinates;
+    return current.x !== previous.x || current.y !== previous.y;
+  });
+  const routeNodeMarkup = routeNodeIds
+    .map((nodeId, index) => {
+      const node = nodesById.get(nodeId);
+      const { x, y } = node.mapCoordinates;
+      const isStart = nodeId === currentLocationId;
+      const destination = nodesById.get(destinationId);
+      const isDestination =
+        nodeId === destinationId ||
+        (index === routeNodeIds.length - 1 &&
+          destination?.mapCoordinates.x === x &&
+          destination?.mapCoordinates.y === y);
+      const fill = isDestination ? "#ff7d68" : isStart ? "#d8f36a" : "#101b2c";
+      const label = isStart ? "START" : isDestination ? "DESTINATION" : node.id;
+      const labelWidth = label.length * 5 + 15;
+      const labelX = Math.min(Math.max(x + 13, 8), BASE_VIEWBOX.width - labelWidth - 8);
+      const labelY = Math.max(y - 17, 18);
+      return `<g class="map-marker ${isStart ? "is-start" : ""} ${isDestination ? "is-destination" : ""}">
+        <circle class="marker-halo" cx="${x}" cy="${y}" r="${index === 0 || isDestination ? 11 : 7}"/>
+        <circle class="marker-core" cx="${x}" cy="${y}" r="${index === 0 || isDestination ? 6.5 : 4.5}" fill="${fill}"/>
+        ${
+          isStart || isDestination
+            ? `<rect class="marker-label" x="${labelX}" y="${labelY - 12}" width="${labelWidth}" height="19" rx="8"/>
+              <text class="marker-label-text" x="${labelX + 7}" y="${labelY + 1}">${label}</text>`
+            : ""
+        }
+      </g>`;
+    })
+    .join("");
+
+  svg.innerHTML = `
+    <image href="${graph.mapImage}" x="0" y="0" width="${BASE_VIEWBOX.width}" height="${BASE_VIEWBOX.height}"/>
+    <g class="route-track">${routeMarkup}</g>
+    <g class="route-nodes">${routeNodeMarkup}</g>
+  `;
+}
+
+export function setupMapControls(frame, svg) {
+  const viewport = { ...BASE_VIEWBOX };
+  let dragging = false;
+  let lastPointer = null;
+
+  const updateView = () => {
+    svg.setAttribute(
+      "viewBox",
+      `${viewport.x} ${viewport.y} ${viewport.width} ${viewport.height}`,
+    );
+  };
+  const clamp = () => {
+    viewport.x = Math.min(
+      Math.max(BASE_VIEWBOX.x, viewport.x),
+      BASE_VIEWBOX.x + BASE_VIEWBOX.width - viewport.width,
+    );
+    viewport.y = Math.min(
+      Math.max(BASE_VIEWBOX.y, viewport.y),
+      BASE_VIEWBOX.y + BASE_VIEWBOX.height - viewport.height,
+    );
+  };
+  const zoomAt = (factor, screenX, screenY) => {
+    const bounds = svg.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) {
+      return;
+    }
+    const pointX =
+      viewport.x + ((screenX - bounds.left) / bounds.width) * viewport.width;
+    const pointY =
+      viewport.y + ((screenY - bounds.top) / bounds.height) * viewport.height;
+    const nextWidth = Math.min(
+      BASE_VIEWBOX.width,
+      Math.max(BASE_VIEWBOX.width / 4, viewport.width / factor),
+    );
+    const nextHeight = (nextWidth / BASE_VIEWBOX.width) * BASE_VIEWBOX.height;
+    const ratio = nextWidth / viewport.width;
+    viewport.x = pointX - (pointX - viewport.x) * ratio;
+    viewport.y = pointY - (pointY - viewport.y) * ratio;
+    viewport.width = nextWidth;
+    viewport.height = nextHeight;
+    clamp();
+    updateView();
+  };
+
+  frame.querySelectorAll("[data-map-zoom]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const bounds = svg.getBoundingClientRect();
+      const factor = button.dataset.mapZoom === "in" ? 1.35 : 1 / 1.35;
+      zoomAt(factor, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+    });
+  });
+  frame.querySelector("[data-map-reset]")?.addEventListener("click", () => {
+    Object.assign(viewport, BASE_VIEWBOX);
+    updateView();
+  });
+
+  svg.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    lastPointer = { x: event.clientX, y: event.clientY };
+    svg.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener("pointermove", (event) => {
+    if (!dragging || !lastPointer) {
+      return;
+    }
+    const bounds = svg.getBoundingClientRect();
+    viewport.x -= ((event.clientX - lastPointer.x) / bounds.width) * viewport.width;
+    viewport.y -= ((event.clientY - lastPointer.y) / bounds.height) * viewport.height;
+    lastPointer = { x: event.clientX, y: event.clientY };
+    clamp();
+    updateView();
+  });
+  svg.addEventListener("pointerup", () => {
+    dragging = false;
+    lastPointer = null;
+  });
+  svg.addEventListener("pointercancel", () => {
+    dragging = false;
+    lastPointer = null;
+  });
+  svg.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      zoomAt(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX, event.clientY);
+    },
+    { passive: false },
+  );
+}

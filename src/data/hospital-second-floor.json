@@ -1,0 +1,2746 @@
+{
+  "floorId": "SECOND_FLOOR",
+  "floorName": "Second Floor",
+  "mapImage": "/floor-plan-second-floor.png",
+  "mapCoordinateSystem": {
+    "width": 841.89,
+    "height": 1190.55,
+    "units": "PDF points",
+    "note": "Node positions are approximate placements on the supplied plan."
+  },
+  "distanceNote": "All corridor and room-access lengths are approximate scale estimates from the supplied PDF. Verify on site before operational use.",
+  "sourceNote": "Room names, corridor connectivity, and approximate lengths transcribed from second-floor-room-only-navigation-map.pdf. MAIN_ENTRANCE is co-located with J01 per user instruction; verify its physical placement on site.",
+  "nodes": [
+    {
+      "id": "J01",
+      "type": "junction",
+      "name": "West spine south",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "MAIN_ENTRANCE",
+          "edgeId": "X01",
+          "distanceM": 0
+        },
+        {
+          "nodeId": "J02",
+          "edgeId": "E01",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "R25",
+          "edgeId": "A25",
+          "distanceM": 15
+        },
+        {
+          "nodeId": "R30",
+          "edgeId": "A30",
+          "distanceM": 2
+        },
+        {
+          "nodeId": "R31",
+          "edgeId": "A31",
+          "distanceM": 12
+        }
+      ]
+    },
+    {
+      "id": "J02",
+      "type": "junction",
+      "name": "West spine lower",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 716
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J01",
+          "edgeId": "E01",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "J03",
+          "edgeId": "E02",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J07",
+          "edgeId": "E15",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "J10",
+          "edgeId": "E25",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R12",
+          "edgeId": "A12",
+          "distanceM": 16
+        },
+        {
+          "nodeId": "R13",
+          "edgeId": "A13",
+          "distanceM": 8
+        },
+        {
+          "nodeId": "R14",
+          "edgeId": "A14",
+          "distanceM": 4
+        },
+        {
+          "nodeId": "R15",
+          "edgeId": "A15",
+          "distanceM": 2
+        },
+        {
+          "nodeId": "R23",
+          "edgeId": "A23",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R24",
+          "edgeId": "A24",
+          "distanceM": 21
+        }
+      ]
+    },
+    {
+      "id": "J03",
+      "type": "junction",
+      "name": "West spine middle",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 545
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "E02",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J04",
+          "edgeId": "E03",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J06",
+          "edgeId": "E16",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "J11",
+          "edgeId": "E24",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R10",
+          "edgeId": "A10",
+          "distanceM": 10
+        },
+        {
+          "nodeId": "R11",
+          "edgeId": "A11",
+          "distanceM": 5
+        }
+      ]
+    },
+    {
+      "id": "J04",
+      "type": "junction",
+      "name": "West spine north",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 340
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J03",
+          "edgeId": "E03",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J05",
+          "edgeId": "E04",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "J12",
+          "edgeId": "E23",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R01",
+          "edgeId": "A01",
+          "distanceM": 24
+        },
+        {
+          "nodeId": "R02",
+          "edgeId": "A02",
+          "distanceM": 13
+        },
+        {
+          "nodeId": "R03",
+          "edgeId": "A03",
+          "distanceM": 3
+        },
+        {
+          "nodeId": "R04",
+          "edgeId": "A04",
+          "distanceM": 14
+        }
+      ]
+    },
+    {
+      "id": "J05",
+      "type": "junction",
+      "name": "West north cross",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 340
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J04",
+          "edgeId": "E04",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "J06",
+          "edgeId": "E05",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J19",
+          "edgeId": "E21",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R05",
+          "edgeId": "A05",
+          "distanceM": 5
+        },
+        {
+          "nodeId": "R06",
+          "edgeId": "A06",
+          "distanceM": 12
+        }
+      ]
+    },
+    {
+      "id": "J06",
+      "type": "junction",
+      "name": "West upper junction",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 545
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J05",
+          "edgeId": "E05",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J07",
+          "edgeId": "E06",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J03",
+          "edgeId": "E16",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "J17",
+          "edgeId": "E19",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R07",
+          "edgeId": "A07",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "R08",
+          "edgeId": "A08",
+          "distanceM": 12
+        },
+        {
+          "nodeId": "R09",
+          "edgeId": "A09",
+          "distanceM": 5
+        }
+      ]
+    },
+    {
+      "id": "J07",
+      "type": "junction",
+      "name": "West lower junction",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 716
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J06",
+          "edgeId": "E06",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J08",
+          "edgeId": "E07",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "J02",
+          "edgeId": "E15",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "J21",
+          "edgeId": "E26",
+          "distanceM": 6
+        },
+        {
+          "nodeId": "J22",
+          "edgeId": "E27",
+          "distanceM": 2
+        }
+      ]
+    },
+    {
+      "id": "J08",
+      "type": "junction",
+      "name": "West south junction",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J07",
+          "edgeId": "E07",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "R26",
+          "edgeId": "A26",
+          "distanceM": 19
+        },
+        {
+          "nodeId": "R27",
+          "edgeId": "A27",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R28",
+          "edgeId": "A28",
+          "distanceM": 0
+        },
+        {
+          "nodeId": "R29",
+          "edgeId": "A29",
+          "distanceM": 8
+        }
+      ]
+    },
+    {
+      "id": "J09",
+      "type": "junction",
+      "name": "East spine south",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "E08",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "R32",
+          "edgeId": "A32",
+          "distanceM": 0
+        },
+        {
+          "nodeId": "R33",
+          "edgeId": "A33",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "type": "junction",
+      "name": "East spine lower",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 716
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J09",
+          "edgeId": "E08",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "J11",
+          "edgeId": "E09",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J15",
+          "edgeId": "E17",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "J02",
+          "edgeId": "E25",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R44",
+          "edgeId": "A44",
+          "distanceM": 16
+        },
+        {
+          "nodeId": "R45",
+          "edgeId": "A45",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R46",
+          "edgeId": "A46",
+          "distanceM": 3
+        },
+        {
+          "nodeId": "R54",
+          "edgeId": "A54",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R55",
+          "edgeId": "A55",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "R56",
+          "edgeId": "A56",
+          "distanceM": 32
+        }
+      ]
+    },
+    {
+      "id": "J11",
+      "type": "junction",
+      "name": "East spine middle",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 545
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "E09",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J12",
+          "edgeId": "E10",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J14",
+          "edgeId": "E18",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "J03",
+          "edgeId": "E24",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R42",
+          "edgeId": "A42",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R43",
+          "edgeId": "A43",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "J12",
+      "type": "junction",
+      "name": "East spine north",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 340
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J11",
+          "edgeId": "E10",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J13",
+          "edgeId": "E11",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "J04",
+          "edgeId": "E23",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R34",
+          "edgeId": "A34",
+          "distanceM": 31
+        },
+        {
+          "nodeId": "R35",
+          "edgeId": "A35",
+          "distanceM": 22
+        },
+        {
+          "nodeId": "R36",
+          "edgeId": "A36",
+          "distanceM": 12
+        },
+        {
+          "nodeId": "R37",
+          "edgeId": "A37",
+          "distanceM": 3
+        },
+        {
+          "nodeId": "R38",
+          "edgeId": "A38",
+          "distanceM": 6
+        },
+        {
+          "nodeId": "R39",
+          "edgeId": "A39",
+          "distanceM": 14
+        }
+      ]
+    },
+    {
+      "id": "J13",
+      "type": "junction",
+      "name": "East north cross",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 340
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "E11",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "J14",
+          "edgeId": "E12",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J20",
+          "edgeId": "E22",
+          "distanceM": 16
+        },
+        {
+          "nodeId": "R40",
+          "edgeId": "A40",
+          "distanceM": 8
+        }
+      ]
+    },
+    {
+      "id": "J14",
+      "type": "junction",
+      "name": "East upper junction",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 545
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J13",
+          "edgeId": "E12",
+          "distanceM": 40
+        },
+        {
+          "nodeId": "J15",
+          "edgeId": "E13",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J11",
+          "edgeId": "E18",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "J18",
+          "edgeId": "E20",
+          "distanceM": 16
+        },
+        {
+          "nodeId": "R41",
+          "edgeId": "A41",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "J15",
+      "type": "junction",
+      "name": "East lower junction",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 716
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J14",
+          "edgeId": "E13",
+          "distanceM": 34
+        },
+        {
+          "nodeId": "J16",
+          "edgeId": "E14",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "J10",
+          "edgeId": "E17",
+          "distanceM": 20
+        },
+        {
+          "nodeId": "R47",
+          "edgeId": "A47",
+          "distanceM": 16
+        },
+        {
+          "nodeId": "R48",
+          "edgeId": "A48",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R49",
+          "edgeId": "A49",
+          "distanceM": 1
+        },
+        {
+          "nodeId": "R50",
+          "edgeId": "A50",
+          "distanceM": 6
+        },
+        {
+          "nodeId": "R51",
+          "edgeId": "A51",
+          "distanceM": 14
+        }
+      ]
+    },
+    {
+      "id": "J16",
+      "type": "junction",
+      "name": "East south junction",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J15",
+          "edgeId": "E14",
+          "distanceM": 48
+        },
+        {
+          "nodeId": "R52",
+          "edgeId": "A52",
+          "distanceM": 26
+        },
+        {
+          "nodeId": "R53",
+          "edgeId": "A53",
+          "distanceM": 18
+        },
+        {
+          "nodeId": "R57",
+          "edgeId": "A57",
+          "distanceM": 19
+        },
+        {
+          "nodeId": "R58",
+          "edgeId": "A58",
+          "distanceM": 9
+        },
+        {
+          "nodeId": "R59",
+          "edgeId": "A59",
+          "distanceM": 0
+        }
+      ]
+    },
+    {
+      "id": "J17",
+      "type": "junction",
+      "name": "West wing end",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 250,
+        "y": 545
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J06",
+          "edgeId": "E19",
+          "distanceM": 18
+        }
+      ]
+    },
+    {
+      "id": "J18",
+      "type": "junction",
+      "name": "East wing end",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 723,
+        "y": 545
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J14",
+          "edgeId": "E20",
+          "distanceM": 16
+        }
+      ]
+    },
+    {
+      "id": "J19",
+      "type": "junction",
+      "name": "West lab wing end",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 250,
+        "y": 340
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J05",
+          "edgeId": "E21",
+          "distanceM": 18
+        }
+      ]
+    },
+    {
+      "id": "J20",
+      "type": "junction",
+      "name": "East lab wing end",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 723,
+        "y": 340
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J13",
+          "edgeId": "E22",
+          "distanceM": 16
+        }
+      ]
+    },
+    {
+      "id": "J21",
+      "type": "junction",
+      "name": "West N204 upper passage",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 684
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J07",
+          "edgeId": "E26",
+          "distanceM": 6
+        },
+        {
+          "nodeId": "R16",
+          "edgeId": "A16",
+          "distanceM": 36
+        },
+        {
+          "nodeId": "R17",
+          "edgeId": "A17",
+          "distanceM": 21
+        },
+        {
+          "nodeId": "R18",
+          "edgeId": "A18",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "J22",
+      "type": "junction",
+      "name": "West N204 lower passage",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 730
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J07",
+          "edgeId": "E27",
+          "distanceM": 2
+        },
+        {
+          "nodeId": "R19",
+          "edgeId": "A19",
+          "distanceM": 25
+        },
+        {
+          "nodeId": "R20",
+          "edgeId": "A20",
+          "distanceM": 15
+        },
+        {
+          "nodeId": "R21",
+          "edgeId": "A21",
+          "distanceM": 8
+        },
+        {
+          "nodeId": "R22",
+          "edgeId": "A22",
+          "distanceM": 2
+        }
+      ]
+    },
+    {
+      "id": "MAIN_ENTRANCE",
+      "type": "entrance",
+      "name": "Main Entrance",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 960
+      },
+      "verificationNote": "Placed at J01 per user instruction; verify that this is the physical entrance before deployment.",
+      "connectedNodes": [
+        {
+          "nodeId": "J01",
+          "edgeId": "X01",
+          "distanceM": 0
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "type": "room",
+      "name": "N-211A Electronics lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 219
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J04",
+          "edgeId": "A01",
+          "distanceM": 24
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "type": "room",
+      "name": "N-211A ECE/EEE/Physics labs",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 273
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J04",
+          "edgeId": "A02",
+          "distanceM": 13
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "type": "room",
+      "name": "N-211A Power Systems Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 324
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J04",
+          "edgeId": "A03",
+          "distanceM": 3
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "type": "room",
+      "name": "N-210 Dept. of Electronics & Communications",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 412
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J04",
+          "edgeId": "A04",
+          "distanceM": 14
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "type": "room",
+      "name": "N-209E Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 365
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J05",
+          "edgeId": "A05",
+          "distanceM": 5
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "type": "room",
+      "name": "N-209D Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 403
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J05",
+          "edgeId": "A06",
+          "distanceM": 12
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "type": "room",
+      "name": "N-209C Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 443
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J06",
+          "edgeId": "A07",
+          "distanceM": 20
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "type": "room",
+      "name": "N-209B Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 481
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J06",
+          "edgeId": "A08",
+          "distanceM": 12
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "type": "room",
+      "name": "N-209A Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 520
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J06",
+          "edgeId": "A09",
+          "distanceM": 5
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "type": "room",
+      "name": "N-208",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 494
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J03",
+          "edgeId": "A10",
+          "distanceM": 10
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "type": "room",
+      "name": "N-207",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 570
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J03",
+          "edgeId": "A11",
+          "distanceM": 5
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "type": "room",
+      "name": "N-206",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 634
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "A12",
+          "distanceM": 16
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "type": "room",
+      "name": "N-205B (upper)",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 676
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "A13",
+          "distanceM": 8
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "type": "room",
+      "name": "N-205B (lower)",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 692
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "A14",
+          "distanceM": 4
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "type": "room",
+      "name": "N-205A EEE Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 704
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "A15",
+          "distanceM": 2
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "type": "room",
+      "name": "N-204G OBC lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 154,
+        "y": 684
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J21",
+          "edgeId": "A16",
+          "distanceM": 36
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "type": "room",
+      "name": "N-204H",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 231,
+        "y": 684
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J21",
+          "edgeId": "A17",
+          "distanceM": 21
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "type": "room",
+      "name": "N-204(I)",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 308,
+        "y": 684
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J21",
+          "edgeId": "A18",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "type": "room",
+      "name": "N-204D Chemistry Dept.",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 212,
+        "y": 730
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J22",
+          "edgeId": "A19",
+          "distanceM": 25
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "type": "room",
+      "name": "N-204C",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 264,
+        "y": 730
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J22",
+          "edgeId": "A20",
+          "distanceM": 15
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "type": "room",
+      "name": "N-204B",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 308,
+        "y": 730
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J22",
+          "edgeId": "A21",
+          "distanceM": 8
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "type": "room",
+      "name": "N-204A",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 330,
+        "y": 730
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J22",
+          "edgeId": "A22",
+          "distanceM": 2
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "type": "room",
+      "name": "N-203 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 762
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "A23",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "type": "room",
+      "name": "N-202 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 826
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J02",
+          "edgeId": "A24",
+          "distanceM": 21
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "type": "room",
+      "name": "N-201 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 884
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J01",
+          "edgeId": "A25",
+          "distanceM": 15
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "type": "room",
+      "name": "A-207A",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 863
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J08",
+          "edgeId": "A26",
+          "distanceM": 19
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "type": "room",
+      "name": "A-207B",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 916
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J08",
+          "edgeId": "A27",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "type": "room",
+      "name": "A-207C M.Tech E-learning Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 340,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J08",
+          "edgeId": "A28",
+          "distanceM": 0
+        }
+      ]
+    },
+    {
+      "id": "R29",
+      "type": "room",
+      "name": "A-206 AMBA Seminar Room",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 382,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J08",
+          "edgeId": "A29",
+          "distanceM": 8
+        }
+      ]
+    },
+    {
+      "id": "R30",
+      "type": "room",
+      "name": "A-205 Language Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 446,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J01",
+          "edgeId": "A30",
+          "distanceM": 2
+        }
+      ]
+    },
+    {
+      "id": "R31",
+      "type": "room",
+      "name": "A-204 CIR Office / Staff Room",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 487,
+        "y": 999
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J01",
+          "edgeId": "A31",
+          "distanceM": 12
+        }
+      ]
+    },
+    {
+      "id": "R32",
+      "type": "room",
+      "name": "A-203 Lecture Hall",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 487,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J09",
+          "edgeId": "A32",
+          "distanceM": 0
+        }
+      ]
+    },
+    {
+      "id": "R33",
+      "type": "room",
+      "name": "A-202 Tejus Computing Centre",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 582,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J09",
+          "edgeId": "A33",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R34",
+      "type": "room",
+      "name": "S-212B Microwave Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 180
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "A34",
+          "distanceM": 31
+        }
+      ]
+    },
+    {
+      "id": "R35",
+      "type": "room",
+      "name": "S-212A DSP & Communication Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 229
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "A35",
+          "distanceM": 22
+        }
+      ]
+    },
+    {
+      "id": "R36",
+      "type": "room",
+      "name": "S-211B Digital Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 276
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "A36",
+          "distanceM": 12
+        }
+      ]
+    },
+    {
+      "id": "R37",
+      "type": "room",
+      "name": "S-211A Electronics Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 324
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "A37",
+          "distanceM": 3
+        }
+      ]
+    },
+    {
+      "id": "R38",
+      "type": "room",
+      "name": "S-210B B.Tech VLSI Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 369
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "A38",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "R39",
+      "type": "room",
+      "name": "S-210A B.Tech VLSI Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 411
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J12",
+          "edgeId": "A39",
+          "distanceM": 14
+        }
+      ]
+    },
+    {
+      "id": "R40",
+      "type": "room",
+      "name": "S-209A CREATE Research Centre",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 379
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J13",
+          "edgeId": "A40",
+          "distanceM": 8
+        }
+      ]
+    },
+    {
+      "id": "R41",
+      "type": "room",
+      "name": "S-209B IQAC",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 512
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J14",
+          "edgeId": "A41",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "R42",
+      "type": "room",
+      "name": "S-207 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 500
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J11",
+          "edgeId": "A42",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R43",
+      "type": "room",
+      "name": "S-206 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 577
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J11",
+          "edgeId": "A43",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "R44",
+      "type": "room",
+      "name": "S-205C Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 634
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "A44",
+          "distanceM": 16
+        }
+      ]
+    },
+    {
+      "id": "R45",
+      "type": "room",
+      "name": "S-205B Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 673
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "A45",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R46",
+      "type": "room",
+      "name": "S-205A Opto-electronics & Sensor Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 701
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "A46",
+          "distanceM": 3
+        }
+      ]
+    },
+    {
+      "id": "R47",
+      "type": "room",
+      "name": "S-204G CAD Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 634
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J15",
+          "edgeId": "A47",
+          "distanceM": 16
+        }
+      ]
+    },
+    {
+      "id": "R48",
+      "type": "room",
+      "name": "S-204F",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 673
+      },
+      "verificationNote": "The plan groups S-204F/E/D/C/B; verify the exact door-side position for this sub-room.",
+      "connectedNodes": [
+        {
+          "nodeId": "J15",
+          "edgeId": "A48",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R49",
+      "type": "room",
+      "name": "S-204E",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 716
+      },
+      "verificationNote": "The plan groups S-204F/E/D/C/B; verify the exact door-side position for this sub-room.",
+      "connectedNodes": [
+        {
+          "nodeId": "J15",
+          "edgeId": "A49",
+          "distanceM": 1
+        }
+      ]
+    },
+    {
+      "id": "R50",
+      "type": "room",
+      "name": "S-204D",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 750
+      },
+      "verificationNote": "The plan groups S-204F/E/D/C/B; verify the exact door-side position for this sub-room.",
+      "connectedNodes": [
+        {
+          "nodeId": "J15",
+          "edgeId": "A50",
+          "distanceM": 6
+        }
+      ]
+    },
+    {
+      "id": "R51",
+      "type": "room",
+      "name": "S-204C",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 788
+      },
+      "verificationNote": "The plan groups S-204F/E/D/C/B; verify the exact door-side position for this sub-room.",
+      "connectedNodes": [
+        {
+          "nodeId": "J15",
+          "edgeId": "A51",
+          "distanceM": 14
+        }
+      ]
+    },
+    {
+      "id": "R52",
+      "type": "room",
+      "name": "S-204B",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 826
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J16",
+          "edgeId": "A52",
+          "distanceM": 26
+        }
+      ]
+    },
+    {
+      "id": "R53",
+      "type": "room",
+      "name": "S-204A Metrology Lab",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 863
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J16",
+          "edgeId": "A53",
+          "distanceM": 18
+        }
+      ]
+    },
+    {
+      "id": "R54",
+      "type": "room",
+      "name": "S-203 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 762
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "A54",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R55",
+      "type": "room",
+      "name": "S-202 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 826
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "A55",
+          "distanceM": 21
+        }
+      ]
+    },
+    {
+      "id": "R56",
+      "type": "room",
+      "name": "S-201 Classroom",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 536,
+        "y": 884
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J10",
+          "edgeId": "A56",
+          "distanceM": 32
+        }
+      ]
+    },
+    {
+      "id": "R57",
+      "type": "room",
+      "name": "A-201A Lecture Hall",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 868
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J16",
+          "edgeId": "A57",
+          "distanceM": 19
+        }
+      ]
+    },
+    {
+      "id": "R58",
+      "type": "room",
+      "name": "A-201B Lecture Hall",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 916
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J16",
+          "edgeId": "A58",
+          "distanceM": 9
+        }
+      ]
+    },
+    {
+      "id": "R59",
+      "type": "room",
+      "name": "A-201C Lecture Hall",
+      "floorId": "SECOND_FLOOR",
+      "mapCoordinates": {
+        "x": 640,
+        "y": 960
+      },
+      "connectedNodes": [
+        {
+          "nodeId": "J16",
+          "edgeId": "A59",
+          "distanceM": 0
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "X01",
+      "from": "MAIN_ENTRANCE",
+      "to": "J01",
+      "distanceM": 0,
+      "segment": "Main Entrance at J01",
+      "kind": "entrance-access",
+      "verified": false,
+      "verificationNote": "Entrance placement at J01 was specified by the user; verify the exact physical entrance on site."
+    },
+    {
+      "id": "E01",
+      "from": "J01",
+      "to": "J02",
+      "distanceM": 48,
+      "segment": "West spine south to West spine lower",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E02",
+      "from": "J02",
+      "to": "J03",
+      "distanceM": 34,
+      "segment": "West spine lower to West spine middle",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E03",
+      "from": "J03",
+      "to": "J04",
+      "distanceM": 40,
+      "segment": "West spine middle to West spine north",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E04",
+      "from": "J04",
+      "to": "J05",
+      "distanceM": 21,
+      "segment": "West spine north to West north cross",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E05",
+      "from": "J05",
+      "to": "J06",
+      "distanceM": 40,
+      "segment": "West north cross to West upper junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E06",
+      "from": "J06",
+      "to": "J07",
+      "distanceM": 34,
+      "segment": "West upper junction to West lower junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E07",
+      "from": "J07",
+      "to": "J08",
+      "distanceM": 48,
+      "segment": "West lower junction to West south junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E08",
+      "from": "J09",
+      "to": "J10",
+      "distanceM": 48,
+      "segment": "East spine south to East spine lower",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E09",
+      "from": "J10",
+      "to": "J11",
+      "distanceM": 34,
+      "segment": "East spine lower to East spine middle",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E10",
+      "from": "J11",
+      "to": "J12",
+      "distanceM": 40,
+      "segment": "East spine middle to East spine north",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E11",
+      "from": "J12",
+      "to": "J13",
+      "distanceM": 20,
+      "segment": "East spine north to East north cross",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E12",
+      "from": "J13",
+      "to": "J14",
+      "distanceM": 40,
+      "segment": "East north cross to East upper junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E13",
+      "from": "J14",
+      "to": "J15",
+      "distanceM": 34,
+      "segment": "East upper junction to East lower junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E14",
+      "from": "J15",
+      "to": "J16",
+      "distanceM": 48,
+      "segment": "East lower junction to East south junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E15",
+      "from": "J02",
+      "to": "J07",
+      "distanceM": 21,
+      "segment": "West spine lower to West lower junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E16",
+      "from": "J03",
+      "to": "J06",
+      "distanceM": 21,
+      "segment": "West spine middle to West upper junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E17",
+      "from": "J10",
+      "to": "J15",
+      "distanceM": 20,
+      "segment": "East spine lower to East lower junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E18",
+      "from": "J11",
+      "to": "J14",
+      "distanceM": 20,
+      "segment": "East spine middle to East upper junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E19",
+      "from": "J17",
+      "to": "J06",
+      "distanceM": 18,
+      "segment": "West wing end to West upper junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E20",
+      "from": "J18",
+      "to": "J14",
+      "distanceM": 16,
+      "segment": "East wing end to East upper junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E21",
+      "from": "J19",
+      "to": "J05",
+      "distanceM": 18,
+      "segment": "West lab wing end to West north cross",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E22",
+      "from": "J20",
+      "to": "J13",
+      "distanceM": 16,
+      "segment": "East lab wing end to East north cross",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E23",
+      "from": "J04",
+      "to": "J12",
+      "distanceM": 18,
+      "segment": "West spine north to East spine north",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E24",
+      "from": "J03",
+      "to": "J11",
+      "distanceM": 18,
+      "segment": "West spine middle to East spine middle",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E25",
+      "from": "J02",
+      "to": "J10",
+      "distanceM": 18,
+      "segment": "West spine lower to East spine lower",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E26",
+      "from": "J21",
+      "to": "J07",
+      "distanceM": 6,
+      "segment": "West N204 upper passage to West lower junction",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "E27",
+      "from": "J07",
+      "to": "J22",
+      "distanceM": 2,
+      "segment": "West lower junction to West N204 lower passage",
+      "kind": "corridor",
+      "verified": false,
+      "verificationNote": "Approximate scale estimate from the supplied PDF."
+    },
+    {
+      "id": "A01",
+      "from": "J04",
+      "to": "R01",
+      "distanceM": 24,
+      "segment": "Room access to N-211A Electronics lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A02",
+      "from": "J04",
+      "to": "R02",
+      "distanceM": 13,
+      "segment": "Room access to N-211A ECE/EEE/Physics labs",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A03",
+      "from": "J04",
+      "to": "R03",
+      "distanceM": 3,
+      "segment": "Room access to N-211A Power Systems Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A04",
+      "from": "J04",
+      "to": "R04",
+      "distanceM": 14,
+      "segment": "Room access to N-210 Dept. of Electronics & Communications",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A05",
+      "from": "J05",
+      "to": "R05",
+      "distanceM": 5,
+      "segment": "Room access to N-209E Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A06",
+      "from": "J05",
+      "to": "R06",
+      "distanceM": 12,
+      "segment": "Room access to N-209D Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A07",
+      "from": "J06",
+      "to": "R07",
+      "distanceM": 20,
+      "segment": "Room access to N-209C Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A08",
+      "from": "J06",
+      "to": "R08",
+      "distanceM": 12,
+      "segment": "Room access to N-209B Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A09",
+      "from": "J06",
+      "to": "R09",
+      "distanceM": 5,
+      "segment": "Room access to N-209A Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A10",
+      "from": "J03",
+      "to": "R10",
+      "distanceM": 10,
+      "segment": "Room access to N-208",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A11",
+      "from": "J03",
+      "to": "R11",
+      "distanceM": 5,
+      "segment": "Room access to N-207",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A12",
+      "from": "J02",
+      "to": "R12",
+      "distanceM": 16,
+      "segment": "Room access to N-206",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A13",
+      "from": "J02",
+      "to": "R13",
+      "distanceM": 8,
+      "segment": "Room access to N-205B (upper)",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A14",
+      "from": "J02",
+      "to": "R14",
+      "distanceM": 4,
+      "segment": "Room access to N-205B (lower)",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A15",
+      "from": "J02",
+      "to": "R15",
+      "distanceM": 2,
+      "segment": "Room access to N-205A EEE Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A16",
+      "from": "J21",
+      "to": "R16",
+      "distanceM": 36,
+      "segment": "Room access to N-204G OBC lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A17",
+      "from": "J21",
+      "to": "R17",
+      "distanceM": 21,
+      "segment": "Room access to N-204H",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A18",
+      "from": "J21",
+      "to": "R18",
+      "distanceM": 6,
+      "segment": "Room access to N-204(I)",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A19",
+      "from": "J22",
+      "to": "R19",
+      "distanceM": 25,
+      "segment": "Room access to N-204D Chemistry Dept.",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A20",
+      "from": "J22",
+      "to": "R20",
+      "distanceM": 15,
+      "segment": "Room access to N-204C",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A21",
+      "from": "J22",
+      "to": "R21",
+      "distanceM": 8,
+      "segment": "Room access to N-204B",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A22",
+      "from": "J22",
+      "to": "R22",
+      "distanceM": 2,
+      "segment": "Room access to N-204A",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A23",
+      "from": "J02",
+      "to": "R23",
+      "distanceM": 9,
+      "segment": "Room access to N-203 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A24",
+      "from": "J02",
+      "to": "R24",
+      "distanceM": 21,
+      "segment": "Room access to N-202 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A25",
+      "from": "J01",
+      "to": "R25",
+      "distanceM": 15,
+      "segment": "Room access to N-201 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A26",
+      "from": "J08",
+      "to": "R26",
+      "distanceM": 19,
+      "segment": "Room access to A-207A",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A27",
+      "from": "J08",
+      "to": "R27",
+      "distanceM": 9,
+      "segment": "Room access to A-207B",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A28",
+      "from": "J08",
+      "to": "R28",
+      "distanceM": 0,
+      "segment": "Room access to A-207C M.Tech E-learning Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A29",
+      "from": "J08",
+      "to": "R29",
+      "distanceM": 8,
+      "segment": "Room access to A-206 AMBA Seminar Room",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A30",
+      "from": "J01",
+      "to": "R30",
+      "distanceM": 2,
+      "segment": "Room access to A-205 Language Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A31",
+      "from": "J01",
+      "to": "R31",
+      "distanceM": 12,
+      "segment": "Room access to A-204 CIR Office / Staff Room",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A32",
+      "from": "J09",
+      "to": "R32",
+      "distanceM": 0,
+      "segment": "Room access to A-203 Lecture Hall",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A33",
+      "from": "J09",
+      "to": "R33",
+      "distanceM": 9,
+      "segment": "Room access to A-202 Tejus Computing Centre",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A34",
+      "from": "J12",
+      "to": "R34",
+      "distanceM": 31,
+      "segment": "Room access to S-212B Microwave Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A35",
+      "from": "J12",
+      "to": "R35",
+      "distanceM": 22,
+      "segment": "Room access to S-212A DSP & Communication Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A36",
+      "from": "J12",
+      "to": "R36",
+      "distanceM": 12,
+      "segment": "Room access to S-211B Digital Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A37",
+      "from": "J12",
+      "to": "R37",
+      "distanceM": 3,
+      "segment": "Room access to S-211A Electronics Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A38",
+      "from": "J12",
+      "to": "R38",
+      "distanceM": 6,
+      "segment": "Room access to S-210B B.Tech VLSI Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A39",
+      "from": "J12",
+      "to": "R39",
+      "distanceM": 14,
+      "segment": "Room access to S-210A B.Tech VLSI Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A40",
+      "from": "J13",
+      "to": "R40",
+      "distanceM": 8,
+      "segment": "Room access to S-209A CREATE Research Centre",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A41",
+      "from": "J14",
+      "to": "R41",
+      "distanceM": 6,
+      "segment": "Room access to S-209B IQAC",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A42",
+      "from": "J11",
+      "to": "R42",
+      "distanceM": 9,
+      "segment": "Room access to S-207 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A43",
+      "from": "J11",
+      "to": "R43",
+      "distanceM": 6,
+      "segment": "Room access to S-206 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A44",
+      "from": "J10",
+      "to": "R44",
+      "distanceM": 16,
+      "segment": "Room access to S-205C Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A45",
+      "from": "J10",
+      "to": "R45",
+      "distanceM": 9,
+      "segment": "Room access to S-205B Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A46",
+      "from": "J10",
+      "to": "R46",
+      "distanceM": 3,
+      "segment": "Room access to S-205A Opto-electronics & Sensor Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A47",
+      "from": "J15",
+      "to": "R47",
+      "distanceM": 16,
+      "segment": "Room access to S-204G CAD Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A48",
+      "from": "J15",
+      "to": "R48",
+      "distanceM": 9,
+      "segment": "Room access to S-204F",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A49",
+      "from": "J15",
+      "to": "R49",
+      "distanceM": 1,
+      "segment": "Room access to S-204E",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A50",
+      "from": "J15",
+      "to": "R50",
+      "distanceM": 6,
+      "segment": "Room access to S-204D",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A51",
+      "from": "J15",
+      "to": "R51",
+      "distanceM": 14,
+      "segment": "Room access to S-204C",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A52",
+      "from": "J16",
+      "to": "R52",
+      "distanceM": 26,
+      "segment": "Room access to S-204B",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A53",
+      "from": "J16",
+      "to": "R53",
+      "distanceM": 18,
+      "segment": "Room access to S-204A Metrology Lab",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A54",
+      "from": "J10",
+      "to": "R54",
+      "distanceM": 9,
+      "segment": "Room access to S-203 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A55",
+      "from": "J10",
+      "to": "R55",
+      "distanceM": 21,
+      "segment": "Room access to S-202 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A56",
+      "from": "J10",
+      "to": "R56",
+      "distanceM": 32,
+      "segment": "Room access to S-201 Classroom",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A57",
+      "from": "J16",
+      "to": "R57",
+      "distanceM": 19,
+      "segment": "Room access to A-201A Lecture Hall",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A58",
+      "from": "J16",
+      "to": "R58",
+      "distanceM": 9,
+      "segment": "Room access to A-201B Lecture Hall",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    },
+    {
+      "id": "A59",
+      "from": "J16",
+      "to": "R59",
+      "distanceM": 0,
+      "segment": "Room access to A-201C Lecture Hall",
+      "kind": "room-access",
+      "verified": false,
+      "verificationNote": "Approximate access distance and door-side position; verify on site."
+    }
+  ]
+}
