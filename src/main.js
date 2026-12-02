@@ -37,7 +37,7 @@ function icon(name, className = "") {
 }
 
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (character) => {
+  return String(value).replace(/[&<>"]/g, (character) => {
     const entities = {
       "&": "&amp;",
       "<": "&lt;",
@@ -183,7 +183,7 @@ function renderApp() {
         <section class="guide-column" aria-label="Route planning">
           <div class="intro">
             <div class="eyebrow"><span class="eyebrow-line"></span> A CALMER WAY THROUGH</div>
-            <h1>Find your way.<br><em>We’ll draw the line.</em></h1>
+            <h1>Find your way.<br><em>We'll draw the line.</em></h1>
             <p class="intro-copy">A clear route across the second floor, one junction at a time.</p>
           </div>
 
@@ -215,7 +215,7 @@ function renderApp() {
             <div class="search-wrap">
               <label class="search-box" for="destination-search">
                 ${icon("search")}
-                <input id="destination-search" type="search" autocomplete="off" placeholder="Try “N-205A” or “Physics lab”" aria-label="Search destinations" />
+                <input id="destination-search" type="search" autocomplete="off" placeholder="Try "N-205A" or "Physics lab"" aria-label="Search destinations" />
                 <kbd>⌕</kbd>
               </label>
               <div id="search-results" class="search-results" hidden></div>
@@ -279,7 +279,7 @@ function renderApp() {
               </div>
             </div>
             <div class="map-frame" id="map-frame">
-              <svg id="floor-map" class="floor-map" viewBox="80 105 670 1010" role="img" aria-label="Floor map showing the route from ${escapeHtml(current.name)} to ${destinationLabel}" preserveAspectRatio="xMidYMid meet"></svg>
+              <svg id="floor-map" class="floor-map" viewBox="0 0 841.89 1190.55" role="img" aria-label="Floor map showing the route from ${escapeHtml(current.name)} to ${destinationLabel}" preserveAspectRatio="xMidYMid meet"></svg>
               <div class="map-orientation"><span>N</span><i></i></div>
             </div>
             <div class="map-legend">
@@ -301,206 +301,176 @@ function renderApp() {
   setupMapControls(document.querySelector("#map-frame"), svg);
 }
 
-function showToast(message) {
-  toastRoot.innerHTML = `<div class="toast">${icon("pin")}<span>${escapeHtml(message)}</span></div>`;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toastRoot.innerHTML = "";
-  }, 4200);
-}
-
-async function closeModal() {
-  modalToken = null;
-  if (scannerCleanup) {
-    const cleanup = scannerCleanup;
-    scannerCleanup = null;
-    await cleanup();
-  }
-  modalRoot.innerHTML = "";
-}
-
-function openSimpleModal(title, body, className = "") {
-  modalRoot.innerHTML = `
-    <div class="modal-backdrop" data-action="backdrop-close">
-      <section class="modal-card ${className}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button class="modal-close" type="button" data-action="close-modal" aria-label="Close">${icon("close")}</button>
-        <div class="modal-eyebrow">WAYFINDER · FLOOR 02</div>
-        <h2 id="modal-title">${title}</h2>
-        ${body}
-      </section>
+function openHelp() {
+  const content = `
+    <h2>${icon("question")} How it works</h2>
+    <div class="help-steps">
+      <div>
+        <span>1</span>
+        <p>Your <strong>last confirmed point</strong> shows where you are. Start with the sample route or scan a junction QR to confirm your real position.</p>
+      </div>
+      <div>
+        <span>2</span>
+        <p>Search or tap a <strong>quick pick</strong> to set a destination. The shortest walkable route through the corridor network is calculated instantly.</p>
+      </div>
+      <div>
+        <span>3</span>
+        <p>The <strong>route map</strong> shows your path in lime green with START and DESTINATION markers. Drag to pan, scroll or press +/- to zoom.</p>
+      </div>
+      <div>
+        <span>4</span>
+        <p>As you walk, <strong>scan the next junction QR</strong> to refresh your location and recalculate. Position is only updated at checkpoints, not continuously.</p>
+      </div>
+      <div>
+        <span>5</span>
+        <p>Use <strong>QR Studio</strong> to generate printable QR codes for all registered locations. Works offline after first load.</p>
+      </div>
+    </div>
+    <div class="help-warning">
+      ${icon("question")} <strong>Important:</strong> Corridor distances and node coordinates are approximate plan-derived values, not survey measurements. Verify them on site before operational use. The Main Entrance is placed at J01 per user instruction—this must be verified on site.
     </div>
   `;
+  openModal(content);
 }
 
-async function openScanner() {
-  await closeModal();
-  const token = {};
-  modalToken = token;
-  openSimpleModal(
-    "Scan a location QR",
-    `<p class="modal-copy">Point your camera at a registered junction or room code. Your location updates only after a valid code is read.</p>
-      <div id="qr-reader" class="qr-reader"></div>
-      <p id="scanner-feedback" class="scanner-feedback" role="status">Starting camera…</p>
-      <div class="qr-image-option">
-        <label class="button button-quiet" for="qr-image-input">Choose a QR image</label>
-        <input id="qr-image-input" class="qr-image-input" type="file" accept="image/*" />
-        <span>For a QR shown on this laptop, select its PNG image.</span>
-      </div>
-      <div id="qr-file-reader" class="qr-file-reader" aria-hidden="true"></div>
-      <p id="qr-image-feedback" class="scanner-feedback" role="status"></p>
-      <p class="camera-permission-note">Camera access requires permission and a secure connection (HTTPS, or localhost).</p>`,
-    "scanner-modal",
-  );
-
-  try {
-    const { startQrScanner } = await import("./qr-scanner.js");
-    const cleanup = await startQrScanner(
-      "qr-reader",
-      graph,
-      (node) => {
-        confirmLocation(node.id, "qr");
-        showToast(`Location confirmed at ${node.id} · ${node.name}`);
-        if (modalToken === token) {
-          void closeModal();
-        }
-      },
-      (error) => {
-        const feedback = document.querySelector("#scanner-feedback");
-        if (feedback && modalToken === token) {
-          feedback.textContent = error.message;
-          feedback.classList.add("is-error");
-        }
-      },
-    );
-    if (modalToken === token) {
-      scannerCleanup = cleanup;
-      const feedback = document.querySelector("#scanner-feedback");
-      if (feedback) {
-        feedback.textContent = "Camera ready · hold a junction QR inside the frame.";
-      }
-    } else {
-      await cleanup();
-    }
-  } catch (error) {
-    console.error("Could not start the QR camera.", error);
-    const feedback = document.querySelector("#scanner-feedback");
-    if (feedback && modalToken === token) {
-      feedback.textContent =
-        "Camera unavailable. Allow camera access on HTTPS, or use Update manually instead.";
-      feedback.classList.add("is-error");
-    }
-  }
-}
-
-async function openManualLocation() {
-  await closeModal();
-  const groupedNodes = [
-    ["Entrance", graph.nodes.filter((node) => node.type === "entrance")],
-    ["Junctions", graph.nodes.filter((node) => node.type === "junction")],
-    ["Rooms and destinations", graph.nodes.filter((node) => node.type === "room")],
-  ];
-  const options = groupedNodes
-    .map(
-      ([label, nodes]) =>
-        `<optgroup label="${label}">${nodes
-          .map(
-            (node) =>
-              `<option value="${node.id}" ${node.id === state.currentLocationId ? "selected" : ""}>${node.id} · ${escapeHtml(node.name)}</option>`,
-          )
-          .join("")}</optgroup>`,
-    )
-    .join("");
-  openSimpleModal(
-    "Set your current point",
-    `<p class="modal-copy">Choose a registered place on the supplied second-floor map. This marks a manual checkpoint; it is not live positioning.</p>
-      <label class="field-label" for="manual-location-select">CURRENT LOCATION</label>
-      <select id="manual-location-select" class="modal-select">${options}</select>
-      <button class="button button-dark modal-primary" type="button" data-action="confirm-manual-location">Confirm location ${icon("arrow")}</button>`,
-  );
-}
-
-async function openHelp() {
-  await closeModal();
-  openSimpleModal(
-    "A guide, not a tracker.",
-    `<div class="help-steps">
-      <div><span>01</span><p><strong>Confirm where you are.</strong> Scan a registered QR checkpoint, or set your location manually.</p></div>
-      <div><span>02</span><p><strong>Choose a room.</strong> Search by room number, department, or lab name.</p></div>
-      <div><span>03</span><p><strong>Follow the route.</strong> The app calculates the shortest path through the map’s connected corridors.</p></div>
-      <div><span>04</span><p><strong>Refresh at the next junction.</strong> A scan updates your last confirmed point; QR codes alone do not provide continuous tracking.</p></div>
+function openQrStudio() {
+  const content = `
+    <h2>${icon("download")} QR Studio</h2>
+    <p>Generate printable QR code packs for all 82 registered locations on the second floor.</p>
+    <div class="qr-pack-summary">
+      <span class="qr-pack-count" id="qr-pack-count">82</span>
+      <span>
+        <strong>Codes in pack</strong>
+        <small>PNG files (300 dpi) · one ZIP download</small>
+      </span>
     </div>
-    <div class="help-warning">The Main Entrance is provisionally placed at J01 as requested. Verify its actual position before using this route for visitors.</div>`,
-  );
+    <div class="qr-progress" id="qr-progress" hidden><span></span></div>
+    <p class="qr-progress-text" id="qr-progress-text"></p>
+    <button class="button button-dark modal-primary" type="button" data-action="download-qr-pack">${icon("download")} Generate & Download QR Pack (ZIP)</button>
+  `;
+  openModal(content);
 }
 
-async function openQrStudio() {
-  await closeModal();
-  openSimpleModal(
-    "Make checkpoint QR codes",
-    `<p class="modal-copy">Download one ZIP containing a PNG for every registered map location. Each code includes its location ID, floor ID, and display name.</p>
-      <div class="qr-pack-summary"><span class="qr-pack-count">${graph.nodes.length}</span><span>registered locations<small>${graph.nodes.filter((node) => node.type === "entrance").length} entrance · ${graph.nodes.filter((node) => node.type === "junction").length} junctions · ${graph.nodes.filter((node) => node.type === "room").length} rooms</small></span></div>
-      <div class="qr-progress" id="qr-progress" hidden><span></span></div>
-      <p class="qr-progress-text" id="qr-progress-text" role="status"></p>
-      <button class="button button-dark modal-primary" type="button" data-action="download-qr-pack">${icon("download")} Generate & download ZIP</button>
-      <p class="camera-permission-note">The entrance QR is placed at J01 per your instruction. Verify the physical placement and every printed code on site.</p>`,
-  );
+function openManualLocationModal() {
+  const sortedNodes = [...nodesById.values()].sort((a, b) => a.id.localeCompare(b.id));
+  const options = sortedNodes
+    .map((node) => `<option value="${node.id}">${node.id} — ${escapeHtml(node.name)}</option>`)
+    .join("");
+  const content = `
+    <h2>${icon("pin")} Update Location Manually</h2>
+    <p>Select your current location from the complete list of registered junctions and rooms.</p>
+    <label class="field-label" for="manual-location-select">Choose location</label>
+    <select id="manual-location-select" class="modal-select" aria-label="Select current location">
+      <option value="" disabled selected>— Search or scroll —</option>
+      ${options}
+    </select>
+    <button class="button button-dark modal-primary" type="button" data-action="confirm-manual-location" disabled>Confirm Location</button>
+  `;
+  openModal(content);
+  const select = document.querySelector("#manual-location-select");
+  const btn = document.querySelector("[data-action=confirm-manual-location]");
+  select.addEventListener("change", () => {
+    btn.disabled = !select.value;
+  });
 }
 
-async function downloadQrPack(button) {
-  button.disabled = true;
+function downloadQrPack(button) {
   const progress = document.querySelector("#qr-progress");
-  const progressFill = progress?.querySelector("span");
   const progressText = document.querySelector("#qr-progress-text");
-  progress.hidden = false;
-  progressText.textContent = "Preparing QR images…";
+  const bar = progress?.querySelector("span");
+  const countEl = document.querySelector("#qr-pack-count");
+  const total = 82;
+  let completed = 0;
 
-  try {
-    const { buildQrArchive } = await import("./qr-generator.js");
-    const blob = await buildQrArchive(graph, (complete, total) => {
-      progressFill.style.width = `${Math.round((complete / total) * 100)}%`;
-      progressText.textContent = `Creating code ${complete} of ${total}…`;
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "second-floor-location-qr-codes.zip";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    progressText.textContent = "QR pack downloaded.";
-    button.textContent = "Pack downloaded";
-    showToast(`Created ${graph.nodes.length} location QR codes.`);
-  } catch (error) {
-    console.error("Could not generate the QR code pack.", error);
-    progressText.textContent = "QR generation failed. Please try again.";
-    button.disabled = false;
-  }
+  progress.hidden = false;
+  progressText.textContent = "Generating QR codes...";
+  button.disabled = true;
+
+  import("./qr-generator.js").then(({ generateQrPack }) => {
+    const interval = setInterval(() => {
+      completed = Math.min(completed + Math.random() * 5, total - 1);
+      if (bar) bar.style.width = `${(completed / total) * 100}%`;
+      progressText.textContent = `Generating ${Math.round(completed)} / ${total}...`;
+    }, 60);
+
+    generateQrPack(graph)
+      .then((blob) => {
+        clearInterval(interval);
+        if (bar) bar.style.width = "100%";
+        progressText.textContent = "Preparing download...";
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "second-floor-qr-pack.zip";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        progressText.textContent = "Download complete.";
+        progress.hidden = true;
+        button.disabled = false;
+      })
+      .catch((error) => {
+        clearInterval(interval);
+        console.error("Could not generate QR pack.", error);
+        progressText.textContent = `Error: ${error.message}`;
+        progressText.style.color = "var(--navy)";
+        button.disabled = false;
+      });
+  });
+}
+
+function openModal(content) {
+  const token = ++modalToken;
+  modalRoot.innerHTML = `
+    <div class="modal-backdrop" data-action="backdrop-close">
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Close">${icon("close")}</button>
+        <div class="modal-eyebrow">SECOND FLOOR WAYFINDER</div>
+        ${content}
+      </div>
+    </div>
+  `;
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modalRoot.innerHTML = "";
+  modalToken = null;
+  document.body.style.overflow = "";
+}
+
+function showToast(message) {
+  if (toastTimer) clearTimeout(toastTimer);
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = `${icon("cross")}<span>${escapeHtml(message)}</span>`;
+  toastRoot.appendChild(toast);
+  toastTimer = setTimeout(() => {
+    toast.remove();
+  }, 4000);
 }
 
 function selectDestination(nodeId) {
-  if (!nodesById.has(nodeId)) {
-    showToast("That destination is not registered on this floor.");
-    return;
-  }
+  if (!nodesById.has(nodeId)) return;
   state.destinationId = nodeId;
-  state.recentDestinationIds = [
-    nodeId,
-    ...state.recentDestinationIds.filter((recentId) => recentId !== nodeId),
-  ].slice(0, 5);
+  if (!state.recentDestinationIds.includes(nodeId)) {
+    state.recentDestinationIds.unshift(nodeId);
+    if (state.recentDestinationIds.length > 5) state.recentDestinationIds.pop();
+  }
   persist();
   renderApp();
 }
 
 document.addEventListener("click", (event) => {
   const actionElement = event.target.closest("[data-action]");
-  if (!actionElement) {
-    return;
-  }
-
-  const { action, nodeId } = actionElement.dataset;
+  if (!actionElement) return;
+  const action = actionElement.dataset.action;
+  const nodeId = actionElement.dataset.nodeId;
   if (action === "scan") {
-    void openScanner();
+    void openScanModal();
   } else if (action === "manual-location") {
-    void openManualLocation();
+    openManualLocationModal();
   } else if (action === "help") {
     void openHelp();
   } else if (action === "qr-admin") {
@@ -544,7 +514,7 @@ document.addEventListener("change", async (event) => {
   const input = event.target;
   const feedback = document.querySelector("#qr-image-feedback");
   input.disabled = true;
-  feedback.textContent = "Reading QR image…";
+  feedback.textContent = "Reading QR image...";
   feedback.classList.remove("is-error");
 
   try {

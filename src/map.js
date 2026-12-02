@@ -1,5 +1,6 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
-const BASE_VIEWBOX = { x: 80, y: 105, width: 670, height: 1010 };
+// Full coordinate space from hospital-second-floor.json mapCoordinateSystem
+const BASE_VIEWBOX = { x: 0, y: 0, width: 841.89, height: 1190.55 };
 
 export function renderMap(svg, graph, route, currentLocationId, destinationId) {
   const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
@@ -51,7 +52,7 @@ export function renderMap(svg, graph, route, currentLocationId, destinationId) {
     .join("");
 
   svg.innerHTML = `
-    <image href="${graph.mapImage}" x="0" y="0" width="${BASE_VIEWBOX.width}" height="${BASE_VIEWBOX.height}"/>
+    <image href="${graph.mapImage}" x="0" y="0" width="${BASE_VIEWBOX.width}" height="${BASE_VIEWBOX.height}" preserveAspectRatio="none"/>
     <g class="route-track">${routeMarkup}</g>
     <g class="route-nodes">${routeNodeMarkup}</g>
   `;
