@@ -51,8 +51,26 @@ export function renderMap(svg, graph, route, currentLocationId, destinationId) {
     })
     .join("");
 
+  // Generate vector room label overlay layer
+  const roomLabelsMarkup = graph.nodes
+    .filter((node) => node.type === "room")
+    .map((node) => {
+      const { x, y } = node.mapCoordinates;
+      const roomId = node.id;
+      const roomName = node.name;
+      // Parse room number from name (e.g., "N-205A EEE Lab" -> "N-205A")
+      const roomNumber = roomName.split(" ")[0];
+      const textWidth = Math.max(roomNumber.length, roomName.length / 2) * 3;
+      return `<g class="room-label" data-room-id="${roomId}">
+        <rect class="room-label-bg" x="${x - textWidth / 2 - 3}" y="${y - 12}" width="${textWidth + 6}" height="11" rx="2"/>
+        <text class="room-label-text" x="${x}" y="${y - 3}" text-anchor="middle">${roomNumber}</text>
+      </g>`;
+    })
+    .join("");
+
   svg.innerHTML = `
     <image href="${graph.mapImage}" x="0" y="0" width="${BASE_VIEWBOX.width}" height="${BASE_VIEWBOX.height}" preserveAspectRatio="none"/>
+    <g class="room-labels">${roomLabelsMarkup}</g>
     <g class="route-track">${routeMarkup}</g>
     <g class="route-nodes">${routeNodeMarkup}</g>
   `;

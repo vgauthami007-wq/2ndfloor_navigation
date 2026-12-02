@@ -989,6 +989,32 @@ select:focus-visible {
   letter-spacing: 0.04em;
 }
 
+/* Room Labels - Vector overlay for sharp text on zoom */
+.room-labels {
+  pointer-events: none;
+}
+
+.room-label {
+  opacity: 0.9;
+}
+
+.room-label-bg {
+  fill: rgba(255, 255, 255, 0.88);
+  stroke: #c5c9c0;
+  stroke-width: 0.3;
+  shape-rendering: geometricPrecision;
+}
+
+.room-label-text {
+  font-size: 4.2px;
+  font-weight: 600;
+  fill: #1a1a1a;
+  text-anchor: middle;
+  shape-rendering: geometricPrecision;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+}
+
 .map-orientation {
   position: absolute;
   top: 15px;
